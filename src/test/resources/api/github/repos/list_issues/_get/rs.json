@@ -1,0 +1,14 @@
+[
+  <#list 0..issuesCount-1 as i>
+  {
+    "id": "skip",
+    "title": "skip",
+    "state": "${issue_state}",
+    "comments": "type:Integer",
+    "user": {
+      "login": "skip"
+    }
+  }<#sep>, </#sep>
+  </#list>
+]
+

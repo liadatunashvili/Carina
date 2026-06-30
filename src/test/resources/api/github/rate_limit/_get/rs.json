@@ -1,0 +1,10 @@
+{
+  "resources": {
+    "core": {
+      "limit": "type:Integer",
+      "remaining": "type:Integer",
+      "reset": "type:Integer"
+    }
+  }
+}
+

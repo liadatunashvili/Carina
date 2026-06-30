@@ -1,0 +1,8 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="github-api" verbose="1">
+    <test name="github">
+        <classes>
+            <class name="ge.lika.github.GitHubApiTest"/>
+        </classes>
+    </test>
+</suite>

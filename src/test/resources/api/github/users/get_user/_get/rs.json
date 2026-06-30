@@ -1,0 +1,8 @@
+{
+  "login": "${username}",
+  "id": "type:Integer",
+  "public_repos": "type:Integer",
+  "followers": "type:Integer",
+  "following": "type:Integer"
+}
+

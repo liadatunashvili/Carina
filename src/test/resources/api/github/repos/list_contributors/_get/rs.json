@@ -1,0 +1,11 @@
+[
+  <#list 0..contributorsCount-1 as i>
+  {
+    "login": "skip",
+    "id": "skip",
+    "contributions": "type:Integer",
+    "avatar_url": "skip"
+  }<#sep>, </#sep>
+  </#list>
+]
+

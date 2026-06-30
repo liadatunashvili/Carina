@@ -1,0 +1,10 @@
+{
+  "full_name": "${owner}/${repo}",
+  "name": "${repo}",
+  "owner": {
+    "login": "${owner}"
+  },
+  "stargazers_count": "type:Integer",
+  "forks_count": "type:Integer"
+}
+
