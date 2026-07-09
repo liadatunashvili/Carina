@@ -5,4 +5,9 @@
             <class name="ge.lika.github.GitHubApiTest"/>
         </classes>
     </test>
+    <test name="saucedemo">
+        <classes>
+            <class name="ge.lika.saucedemo.SauceDemoE2ETest"/>
+        </classes>
+    </test>
 </suite>

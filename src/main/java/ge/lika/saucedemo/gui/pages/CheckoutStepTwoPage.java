@@ -1,0 +1,53 @@
+package ge.lika.saucedemo.gui.pages;
+
+import com.zebrunner.carina.webdriver.decorator.ExtendedWebElement;
+import com.zebrunner.carina.webdriver.gui.AbstractPage;
+import ge.lika.saucedemo.gui.components.CartItem;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.FindBy;
+
+import java.util.List;
+
+public class CheckoutStepTwoPage extends AbstractPage {
+
+    @FindBy(className = "cart_item")
+    private List<CartItem> summaryItems;
+
+    @FindBy(className = "summary_subtotal_label")
+    private ExtendedWebElement subtotalLabel;
+
+    @FindBy(className = "summary_tax_label")
+    private ExtendedWebElement taxLabel;
+
+    @FindBy(className = "summary_total_label")
+    private ExtendedWebElement totalLabel;
+
+    @FindBy(id = "finish")
+    private ExtendedWebElement finishButton;
+
+    public CheckoutStepTwoPage(WebDriver driver) {
+        super(driver);
+        setUiLoadedMarker(finishButton);
+    }
+
+    public List<CartItem> getSummaryItems() {
+        return summaryItems;
+    }
+
+    public String getSubtotal() {
+        return subtotalLabel.getText();
+    }
+
+    public String getTax() {
+        return taxLabel.getText();
+    }
+
+    public String getTotal() {
+        return totalLabel.getText();
+    }
+
+    public CheckoutCompletePage finishOrder() {
+        finishButton.click();
+        return initPage(driver, CheckoutCompletePage.class);
+    }
+}
