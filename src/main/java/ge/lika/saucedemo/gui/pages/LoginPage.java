@@ -8,16 +8,16 @@ import org.openqa.selenium.support.FindBy;
 
 public class LoginPage extends AbstractPage {
 
-    @FindBy(id = "user-name")
+    @FindBy(xpath = "//input[@id='user-name']")
     private ExtendedWebElement usernameField;
 
-    @FindBy(id = "password")
+    @FindBy(xpath = "//input[@id='password']")
     private ExtendedWebElement passwordField;
 
-    @FindBy(id = "login-button")
+    @FindBy(xpath = "//input[@id='login-button']")
     private ExtendedWebElement loginButton;
 
-    @FindBy(css = "[data-test='error']")
+    @FindBy(xpath = "//h3[@data-test='error']")
     private ExtendedWebElement errorMessage;
 
     public LoginPage(WebDriver driver) {
@@ -29,7 +29,7 @@ public class LoginPage extends AbstractPage {
         usernameField.type(username);
         passwordField.type(password);
         loginButton.click();
-        return initPage(driver, InventoryPage.class);
+        return new InventoryPage(driver);
     }
 
     public InventoryPage loginAsStandardUser() {

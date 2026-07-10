@@ -8,21 +8,21 @@ import org.openqa.selenium.support.FindBy;
 
 public class CartItem extends AbstractUIObject {
 
-    @FindBy(className = "inventory_item_name")
-    private ExtendedWebElement name;
+    @FindBy(xpath = ".//div[@class='inventory_item_name']")
+    private ExtendedWebElement title;
 
-    @FindBy(className = "inventory_item_price")
+    @FindBy(xpath = ".//div[@class='inventory_item_price']")
     private ExtendedWebElement price;
 
-    @FindBy(css = "button.cart_button")
+    @FindBy(xpath = ".//button[contains(@class,'cart_button')]")
     private ExtendedWebElement removeButton;
 
     public CartItem(WebDriver driver, SearchContext searchContext) {
         super(driver, searchContext);
     }
 
-    public String getName() {
-        return name.getText();
+    public String getTitle() {
+        return title.getText();
     }
 
     public String getPrice() {

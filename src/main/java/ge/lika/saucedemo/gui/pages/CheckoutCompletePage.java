@@ -7,10 +7,10 @@ import org.openqa.selenium.support.FindBy;
 
 public class CheckoutCompletePage extends AbstractPage {
 
-    @FindBy(className = "complete-header")
+    @FindBy(xpath = "//h2[@class='complete-header']")
     private ExtendedWebElement completeHeader;
 
-    @FindBy(id = "back-to-products")
+    @FindBy(xpath = "//button[@id='back-to-products']")
     private ExtendedWebElement backToProductsButton;
 
     public CheckoutCompletePage(WebDriver driver) {
@@ -24,6 +24,6 @@ public class CheckoutCompletePage extends AbstractPage {
 
     public InventoryPage backToProducts() {
         backToProductsButton.click();
-        return initPage(driver, InventoryPage.class);
+        return new InventoryPage(driver);
     }
 }

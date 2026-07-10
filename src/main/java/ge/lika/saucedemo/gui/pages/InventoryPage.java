@@ -11,16 +11,16 @@ import java.util.List;
 
 public class InventoryPage extends AbstractPage {
 
-    @FindBy(className = "title")
+    @FindBy(xpath = "//span[@class='title']")
     private ExtendedWebElement pageTitle;
 
-    @FindBy(className = "product_sort_container")
+    @FindBy(xpath = "//select[@class='product_sort_container']")
     private ExtendedWebElement sortDropdown;
 
-    @FindBy(className = "inventory_item")
+    @FindBy(xpath = "//div[@class='inventory_item']")
     private List<InventoryItem> items;
 
-    @FindBy(id = "header_container")
+    @FindBy(xpath = "//div[@id='header_container']")
     private Header header;
 
     public InventoryPage(WebDriver driver) {
@@ -36,22 +36,22 @@ public class InventoryPage extends AbstractPage {
         return items;
     }
 
-    public InventoryItem findItemByName(String productName) {
+    public InventoryItem findItemByTitle(String productTitle) {
         return items.stream()
-                .filter(item -> item.getName().equalsIgnoreCase(productName))
+                .filter(item -> item.getTitle().equalsIgnoreCase(productTitle))
                 .findFirst()
-                .orElseThrow(() -> new RuntimeException("Product not found: " + productName));
+                .orElseThrow(() -> new RuntimeException("Product not found: " + productTitle));
     }
 
     public void sortByPriceLowToHigh() {
-        sortDropdown.selectByValue("lohi");
+        sortDropdown.select("Price (low to high)");
     }
 
     public void sortByPriceHighToLow() {
-        sortDropdown.selectByValue("hilo");
+        sortDropdown.select("Price (high to low)");
     }
 
     public void sortByNameAtoZ() {
-        sortDropdown.selectByValue("az");
+        sortDropdown.select("Name (A to Z)");
     }
 }

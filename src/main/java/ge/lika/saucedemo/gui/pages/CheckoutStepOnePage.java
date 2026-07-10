@@ -7,19 +7,19 @@ import org.openqa.selenium.support.FindBy;
 
 public class CheckoutStepOnePage extends AbstractPage {
 
-    @FindBy(id = "first-name")
+    @FindBy(xpath = "//input[@id='first-name']")
     private ExtendedWebElement firstNameField;
 
-    @FindBy(id = "last-name")
+    @FindBy(xpath = "//input[@id='last-name']")
     private ExtendedWebElement lastNameField;
 
-    @FindBy(id = "postal-code")
+    @FindBy(xpath = "//input[@id='postal-code']")
     private ExtendedWebElement postalCodeField;
 
-    @FindBy(id = "continue")
+    @FindBy(xpath = "//input[@id='continue']")
     private ExtendedWebElement continueButton;
 
-    @FindBy(id = "cancel")
+    @FindBy(xpath = "//button[@id='cancel']")
     private ExtendedWebElement cancelButton;
 
     public CheckoutStepOnePage(WebDriver driver) {
@@ -32,11 +32,11 @@ public class CheckoutStepOnePage extends AbstractPage {
         lastNameField.type(lastName);
         postalCodeField.type(postalCode);
         continueButton.click();
-        return initPage(driver, CheckoutStepTwoPage.class);
+        return new CheckoutStepTwoPage(driver);
     }
 
     public InventoryPage cancelCheckout() {
         cancelButton.click();
-        return initPage(driver, InventoryPage.class);
+        return new InventoryPage(driver);
     }
 }

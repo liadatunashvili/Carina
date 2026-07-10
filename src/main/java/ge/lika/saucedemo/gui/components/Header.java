@@ -10,16 +10,16 @@ import org.openqa.selenium.support.FindBy;
 
 public class Header extends AbstractUIObject {
 
-    @FindBy(className = "shopping_cart_link")
+    @FindBy(xpath = ".//a[@class='shopping_cart_link']")
     private ExtendedWebElement cartLink;
 
-    @FindBy(className = "shopping_cart_badge")
+    @FindBy(xpath = ".//span[@class='shopping_cart_badge']")
     private ExtendedWebElement cartBadge;
 
-    @FindBy(id = "react-burger-menu-btn")
+    @FindBy(xpath = ".//*[@id='react-burger-menu-btn']")
     private ExtendedWebElement menuButton;
 
-    @FindBy(id = "logout_sidebar_link")
+    @FindBy(xpath = "//*[@id='logout_sidebar_link']")
     private ExtendedWebElement logoutLink;
 
     public Header(WebDriver driver, SearchContext searchContext) {
@@ -28,7 +28,7 @@ public class Header extends AbstractUIObject {
 
     public CartPage openCart() {
         cartLink.click();
-        return initPage(driver, CartPage.class);
+        return new CartPage(driver);
     }
 
     public int getCartCount() {
@@ -38,6 +38,6 @@ public class Header extends AbstractUIObject {
     public LoginPage logout() {
         menuButton.click();
         logoutLink.click();
-        return initPage(driver, LoginPage.class);
+        return new LoginPage(driver);
     }
 }

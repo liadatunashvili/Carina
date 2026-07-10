@@ -22,8 +22,8 @@ public class SauceDemoE2ETest implements IAbstractTest {
     public void addMultipleItemsAndVerifyCart() {
         InventoryPage inventory = openInventory();
 
-        InventoryItem backpack = inventory.findItemByName(BACKPACK);
-        InventoryItem fleece = inventory.findItemByName(FLEECE);
+        InventoryItem backpack = inventory.findItemByTitle(BACKPACK);
+        InventoryItem fleece = inventory.findItemByTitle(FLEECE);
         String backpackPrice = backpack.getPrice();
         String fleecePrice = fleece.getPrice();
 
@@ -36,8 +36,8 @@ public class SauceDemoE2ETest implements IAbstractTest {
 
         SoftAssert soft = new SoftAssert();
         soft.assertEquals(cart.getCartItems().size(), 2, "Cart should contain 2 items");
-        soft.assertEquals(cart.findItemByName(BACKPACK).getPrice(), backpackPrice);
-        soft.assertEquals(cart.findItemByName(FLEECE).getPrice(), fleecePrice);
+        soft.assertEquals(cart.findItemByTitle(BACKPACK).getPrice(), backpackPrice);
+        soft.assertEquals(cart.findItemByTitle(FLEECE).getPrice(), fleecePrice);
         soft.assertAll();
     }
 
@@ -49,9 +49,9 @@ public class SauceDemoE2ETest implements IAbstractTest {
         InventoryItem first = inventory.getItems().get(0);
         InventoryItem last = inventory.getItems().get(inventory.getItems().size() - 1);
 
-        Assert.assertEquals(first.getName(), ONESIE);
+        Assert.assertEquals(first.getTitle(), ONESIE);
         Assert.assertEquals(first.getPrice(), "$7.99");
-        Assert.assertEquals(last.getName(), FLEECE);
+        Assert.assertEquals(last.getTitle(), FLEECE);
         Assert.assertEquals(last.getPrice(), "$49.99");
     }
 
@@ -59,20 +59,20 @@ public class SauceDemoE2ETest implements IAbstractTest {
     public void removeItemFromInventoryUpdatesCartBadge() {
         InventoryPage inventory = openInventory();
 
-        inventory.findItemByName(BACKPACK).addToCart();
-        inventory.findItemByName("Sauce Labs Bike Light").addToCart();
+        inventory.findItemByTitle(BACKPACK).addToCart();
+        inventory.findItemByTitle("Sauce Labs Bike Light").addToCart();
         Assert.assertEquals(inventory.getHeader().getCartCount(), 2);
 
-        inventory.findItemByName(BACKPACK).removeFromCart();
+        inventory.findItemByTitle(BACKPACK).removeFromCart();
         Assert.assertEquals(inventory.getHeader().getCartCount(), 1);
-        Assert.assertFalse(inventory.findItemByName(BACKPACK).isInCart());
-        Assert.assertTrue(inventory.findItemByName("Sauce Labs Bike Light").isInCart());
+        Assert.assertFalse(inventory.findItemByTitle(BACKPACK).isInCart());
+        Assert.assertTrue(inventory.findItemByTitle("Sauce Labs Bike Light").isInCart());
     }
 
     @Test
     public void fullCheckoutFlow() {
         InventoryPage inventory = openInventory();
-        inventory.findItemByName(BACKPACK).addToCart();
+        inventory.findItemByTitle(BACKPACK).addToCart();
 
         CartPage cart = inventory.getHeader().openCart();
         CheckoutStepOnePage stepOne = cart.proceedToCheckout();
@@ -80,7 +80,7 @@ public class SauceDemoE2ETest implements IAbstractTest {
 
         SoftAssert soft = new SoftAssert();
         soft.assertEquals(stepTwo.getSummaryItems().size(), 1);
-        soft.assertEquals(stepTwo.getSummaryItems().get(0).getName(), BACKPACK);
+        soft.assertEquals(stepTwo.getSummaryItems().get(0).getTitle(), BACKPACK);
         soft.assertTrue(stepTwo.getSubtotal().contains("$29.99"), "Unexpected subtotal: " + stepTwo.getSubtotal());
         soft.assertTrue(stepTwo.getTotal().contains("$"), "Total should be calculated");
         soft.assertAll();
@@ -93,21 +93,21 @@ public class SauceDemoE2ETest implements IAbstractTest {
     @Test
     public void removeItemFromCartAndContinueShopping() {
         InventoryPage inventory = openInventory();
-        inventory.findItemByName(BACKPACK).addToCart();
+        inventory.findItemByTitle(BACKPACK).addToCart();
 
         CartPage cart = inventory.getHeader().openCart();
-        cart.findItemByName(BACKPACK).remove();
+        cart.findItemByTitle(BACKPACK).remove();
         Assert.assertTrue(cart.getCartItems().isEmpty(), "Cart should be empty after removal");
 
         inventory = cart.continueShopping();
         Assert.assertEquals(inventory.getHeader().getCartCount(), 0);
-        Assert.assertFalse(inventory.findItemByName(BACKPACK).isInCart());
+        Assert.assertFalse(inventory.findItemByTitle(BACKPACK).isInCart());
     }
 
     @Test
     public void cancelCheckoutReturnsToInventory() {
         InventoryPage inventory = openInventory();
-        inventory.findItemByName(BACKPACK).addToCart();
+        inventory.findItemByTitle(BACKPACK).addToCart();
 
         CartPage cart = inventory.getHeader().openCart();
         CheckoutStepOnePage stepOne = cart.proceedToCheckout();
@@ -126,7 +126,7 @@ public class SauceDemoE2ETest implements IAbstractTest {
     }
 
     private InventoryPage openInventory() {
-        LoginPage loginPage = initPage(getDriver(), LoginPage.class);
+        LoginPage loginPage = new LoginPage(getDriver());
         loginPage.open();
         Assert.assertTrue(loginPage.isPageOpened(), "Login page is not opened");
 

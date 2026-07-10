@@ -11,19 +11,19 @@ import java.util.List;
 
 public class CartPage extends AbstractPage {
 
-    @FindBy(className = "title")
+    @FindBy(xpath = "//span[@class='title']")
     private ExtendedWebElement pageTitle;
 
-    @FindBy(className = "cart_item")
+    @FindBy(xpath = "//div[@class='cart_item']")
     private List<CartItem> cartItems;
 
-    @FindBy(id = "checkout")
+    @FindBy(xpath = "//button[@id='checkout']")
     private ExtendedWebElement checkoutButton;
 
-    @FindBy(id = "continue-shopping")
+    @FindBy(xpath = "//button[@id='continue-shopping']")
     private ExtendedWebElement continueShoppingButton;
 
-    @FindBy(id = "header_container")
+    @FindBy(xpath = "//div[@id='header_container']")
     private Header header;
 
     public CartPage(WebDriver driver) {
@@ -41,18 +41,18 @@ public class CartPage extends AbstractPage {
 
     public CheckoutStepOnePage proceedToCheckout() {
         checkoutButton.click();
-        return initPage(driver, CheckoutStepOnePage.class);
+        return new CheckoutStepOnePage(driver);
     }
 
     public InventoryPage continueShopping() {
         continueShoppingButton.click();
-        return initPage(driver, InventoryPage.class);
+        return new InventoryPage(driver);
     }
 
-    public CartItem findItemByName(String productName) {
+    public CartItem findItemByTitle(String productTitle) {
         return cartItems.stream()
-                .filter(item -> item.getName().equalsIgnoreCase(productName))
+                .filter(item -> item.getTitle().equalsIgnoreCase(productTitle))
                 .findFirst()
-                .orElseThrow(() -> new RuntimeException("Cart item not found: " + productName));
+                .orElseThrow(() -> new RuntimeException("Cart item not found: " + productTitle));
     }
 }

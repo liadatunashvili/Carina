@@ -10,19 +10,19 @@ import java.util.List;
 
 public class CheckoutStepTwoPage extends AbstractPage {
 
-    @FindBy(className = "cart_item")
+    @FindBy(xpath = "//div[@class='cart_item']")
     private List<CartItem> summaryItems;
 
-    @FindBy(className = "summary_subtotal_label")
+    @FindBy(xpath = "//div[@class='summary_subtotal_label']")
     private ExtendedWebElement subtotalLabel;
 
-    @FindBy(className = "summary_tax_label")
+    @FindBy(xpath = "//div[@class='summary_tax_label']")
     private ExtendedWebElement taxLabel;
 
-    @FindBy(className = "summary_total_label")
+    @FindBy(xpath = "//div[@class='summary_total_label']")
     private ExtendedWebElement totalLabel;
 
-    @FindBy(id = "finish")
+    @FindBy(xpath = "//button[@id='finish']")
     private ExtendedWebElement finishButton;
 
     public CheckoutStepTwoPage(WebDriver driver) {
@@ -48,6 +48,6 @@ public class CheckoutStepTwoPage extends AbstractPage {
 
     public CheckoutCompletePage finishOrder() {
         finishButton.click();
-        return initPage(driver, CheckoutCompletePage.class);
+        return new CheckoutCompletePage(driver);
     }
 }
